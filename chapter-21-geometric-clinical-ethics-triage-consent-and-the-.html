@@ -296,11 +296,23 @@ injury increment at time t is:</p>
 <p>Delta MI(t) = Sum_k max(0, beta_k^{clin} - tau) * 1[boundary k
 crossed at time t]</p>
 <p>The cumulative moral injury is MI(T) = Sum_{t=1}^{T} Delta MI(t).</p>
-<p>Theorem 21.3 (Moral Injury Accumulation). Moral injury satisfies
-three structural properties:</p>
+<p>Theorem 21.3 (Moral Injury Accumulation). Moral injury is cumulative:
+MI(T) is monotonically non-decreasing. No event subtracts from
+cumulative moral injury. (v1.31, 2026-11-29: earlier versions stated two
+further properties as parts 2 and 3 of this theorem; they are now
+Conjecture 21.1.)</p>
+<p><strong>Proof</strong>. The statement follows from the definition:
+Delta MI(t) &gt;= 0, so MI(T) is non-decreasing. []</p>
+<p>Conjecture 21.1 (Irreversibility Above Threshold and Independence
+from Burnout). [Conjecture; earlier text stated it as a theorem, as
+parts 2 and 3 of Theorem 21.3. Definition 21.6 defines MI(T) as a sum of
+increments and does not model how h(n) changes as the sum grows: MI_crit
+is not defined, and the permanent alteration of h(n) is asserted, not
+derived (the sketch below calls it an empirical claim). Burnout has no
+definition in the model, so its independence from moral injury is
+asserted, not derived.] Moral injury has two further structural
+properties:</p>
 <ol type="1">
-<li><p>Cumulative: MI(T) is monotonically non-decreasing. No event
-subtracts from cumulative moral injury.</p></li>
 <li><p>Irreversible above threshold: Once MI(T) &gt; MI_crit, the
 clinician's heuristic h(n) is permanently altered. Boundary penalties
 shift (some inflate, others degrade), trust in institutional legitimacy
@@ -313,15 +325,14 @@ crossing). The two are empirically dissociable: high MI with low burnout
 in ethically violating but adequately staffed settings; low MI with high
 burnout in ethically supportive but understaffed settings.</p></li>
 </ol>
-<p><strong>Proof</strong>. (1) follows from the definition: Delta MI(t)
-&gt;= 0, so MI(T) is non-decreasing. (2) is an empirical claim
-formalized as follows: h(n) is a function of the clinician's internal
-boundary-penalty estimates; forced crossing of boundary k with cost
-exceeding tau permanently alters the estimate (either inflating it via
-avoidance learning or deflating it via desensitization), changing
-subsequent path computations. (3) follows from the definitions: burnout
-affects g(n) capacity, moral injury affects h(n) calibration; these are
-independent components of f(n) = g(n) + h(n). []</p>
+<p><strong>Sketch</strong>. (1) is an empirical claim formalized as
+follows: h(n) is a function of the clinician's internal boundary-penalty
+estimates; forced crossing of boundary k with cost exceeding tau
+permanently alters the estimate (either inflating it via avoidance
+learning or deflating it via desensitization), changing subsequent path
+computations. (2) follows from the definitions: burnout affects g(n)
+capacity, moral injury affects h(n) calibration; these are independent
+components of f(n) = g(n) + h(n).</p>
 <p><strong>Definition 21.7 (Moral Injury Index)</strong>. The moral
 injury index of institutional policy P is:</p>
 <p>MI(P) = E[Sum_t Sum_k max(0, beta_k^{clin} - tau) * 1[policy P
@@ -578,8 +589,9 @@ gauge-variant.</p>
 <p>3. The QALY Irrecoverability Theorem: scalar clinical measures
 destroy eight dimensions of information, with the destruction
 systematically disadvantaging vulnerable populations.</p>
-<p>4. A mathematical theory of moral injury: cumulative, irreversible,
-and formally distinct from burnout.</p>
+<p>4. A mathematical theory of moral injury: cumulative (Theorem 21.3),
+and conjectured to be irreversible above a threshold and distinct from
+burnout (Conjecture 21.1).</p>
 <p>5. Informed consent as gauge invariance: a testable condition that
 goes beyond the legal checklist.</p>
 <p>6. Geometric triage: manifold-optimal allocation diverges from
@@ -593,7 +605,7 @@ injustice that makes health equity policy evidence-based.</p>
     </div>
   </article>
   <footer class="book-footer">
-    <p>&copy; 2026 Andrew H. Bond. <em>Geometric Ethics: The Mathematical Structure of Moral Reasoning.</em> &middot; v1.30</p>
+    <p>&copy; 2026 Andrew H. Bond. <em>Geometric Ethics: The Mathematical Structure of Moral Reasoning.</em> &middot; v1.31</p>
     <p class="footer-note">The geometry was always real. The scalars were always insufficient.</p>
   </footer>
   <script src="../assets/js/series.js"></script>
