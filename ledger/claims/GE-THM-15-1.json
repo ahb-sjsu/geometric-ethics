@@ -3,13 +3,18 @@
  "id": "GE-THM-15-1",
  "statement": "Scalar Irrecoverability: any Q: R^9 -> R is non-injective, admits no left inverse, and yields paths diverging unboundedly from the true geodesic.",
  "class": "exploratory",
- "scope": "Book ch.15, tagged [Proved] by the author (rank-nullity + the data-processing inequality). Absent from Appendix F's registry.",
+ "scope": "Geometric Ethics v1.24 to v1.31, \u00a715.6; tagged [Theorem (conditional on Def. 5.2).] since v1.29 ([Proved.] in v1.24 to v1.28); listed in Appendix F as a Conditional Theorem since v1.29.",
  "retrospective": true,
  "evidence": [
   {
    "source": "Geometric-Ethics-v1.24.tex ch.15",
    "author_status": "[Proved.]",
    "note": "A root of the domain chapters: Thms 20.2, 21.2, 23.4 and 26.1 all instantiate it. Entered exploratory rather than proved because its ethical consequent depends on the 9-dimensional basis (a modeling axiom); the mathematical implication is sound."
+  },
+  {
+   "source": "Geometric Ethics v1.29 to v1.31, \u00a715.6 and Appendix F",
+   "author_status": "[Theorem (conditional on Def. 5.2).]; Appendix F: Conditional Theorem",
+   "kind": "theorem"
   }
  ],
  "depends": {
@@ -28,6 +33,10 @@
   {
    "date": "2026-11-26",
    "event": "v1.29: the text's tag changes from [Proved] to [Theorem (conditional on Def. 5.2)], agreeing with this row's class (exploratory); Appendix F now lists the theorem as a Conditional Theorem. The scope note above describes the book before v1.29."
+  },
+  {
+   "date": "2026-11-29",
+   "event": "v1.31: scope corrected. It gave the chapter only ('Book ch.15') and described the book before v1.29 (the [Proved] tag, no Appendix F row), as the 2026-11-26 entry noted. The theorem stands in \u00a715.6 in the v1.24 TeX and in v1.30 and v1.31. The current label is added as an evidence entry; the first entry keeps what the v1.24 source said. Class unchanged."
   }
  ]
 }

@@ -3,7 +3,7 @@
 The Mathematical Structure of Moral Reasoning. Volume 2 of the Geometric Series.
 Served at https://erisml.org/book/ via the erisml-lib `site` submodule.
 
-> **Epistemic status (stated for v1.25, 2026-11-08; current through v1.30, 2026-11-26, with the
+> **Epistemic status (stated for v1.25, 2026-11-08; current through v1.31, 2026-11-29, with the
 > notes below): posited framework, partially instrumented.**
 > This is the series' most-instrumented domain, and the instruments have pushed back.
 > MoBSE's moral-dimension encoders clear a pre-registered frozen-null gate on **8 of 9
@@ -44,10 +44,22 @@ Served at https://erisml.org/book/ via the erisml-lib `site` submodule.
 > direction only); the calibration of the covariance matrix in Part VI is described as work to be
 > done; DEME has one expansion; a figure number, two chapter ranges and one table column are
 > corrected. No result changes. See [CHANGES-v1.30.md](CHANGES-v1.30.md).
+>
+> **v1.31 (2026-11-29)** applies the repairs of the series survey of 2026-11-28 that fall to this
+> book. Sentences that still asserted the withdrawn conservation of harm (§12.7, §17.13, §18.8) or
+> the refuted completeness of the nine dimensions (§5.3, Appendix E), or that presented the withdrawn
+> D4 as current (§17.11), are marked or restated; §17.14's code corpus, the Dear Ethicist findings
+> of §17.4, the total-probability evidence of §17.5 and the warming figure of Appendix D's climate
+> case are marked as software, unrecorded or illustrative. Theorem 21.3 keeps the part its proof
+> proves and the rest becomes Conjecture 21.1; Theorem 28.1 says a justified war *requires* its six
+> conditions (its proof gives that direction only). Stern's 0.1% is his pure time discount rate, a
+> stray equation in §13.5 is removed, and Appendix F's dependency column and 62 ledger rows are
+> brought up to date. No result is added and none is strengthened. See
+> [CHANGES-v1.31.md](CHANGES-v1.31.md).
 
 ## Structure
 
-- `source/*.docx` — the manuscript (source of truth; currently v1.30).
+- `source/*.docx` — the manuscript (source of truth; currently v1.31).
 - `*.html`, `images/` — the published per-section HTML + figures, **generated**
   from the docx and served. `book.css` is a static shared asset.
 - `.build/` — the build kit (`build_ethics.py` + `template.html`).

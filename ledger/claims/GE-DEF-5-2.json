@@ -3,11 +3,11 @@
  "id": "GE-DEF-5-2",
  "statement": "Dimension of the Moral Manifold (k = 9)",
  "class": "exploratory",
- "scope": "Geometric Ethics v1.24, \u00a7\u00a75.2; author status: Modeling Axiom",
+ "scope": "Geometric Ethics v1.24 to v1.31, \u00a75.3; author status: Modeling Axiom",
  "retrospective": true,
  "evidence": [
   {
-   "source": "Geometric-Ethics-v1.24.tex \u00a7\u00a75.2",
+   "source": "Geometric-Ethics-v1.24.tex \u00a75.3",
    "author_status": "Modeling Axiom",
    "kind": "axiom"
   }
@@ -28,6 +28,10 @@
   {
    "date": "2026-11-08",
    "event": "v1.25: Definition 5.2 now states nine coordinate dimensions of the canonical chart; their measured independence is qualified in section 5.3 (four learned axes collapse onto a general-valence channel; effective rank 5.19 of 8; identity_attack passed as a tenth axis; rights_respect failed as a learned axis; Scruples prereg-learned-v1 H3/H4 FAIL)."
+  },
+  {
+   "date": "2026-11-29",
+   "event": "v1.31: scope and source section corrected from \u00a75.2 to \u00a75.3, where the statement stands in the v1.24 TeX and in v1.30 and v1.31 (checked against the chapter and the numbered heading above it). The conversion copied the section from Appendix F's section column, which kept an earlier chapter numbering until v1.29 corrected it. Class and status unchanged."
   }
  ]
 }

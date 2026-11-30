@@ -41,6 +41,10 @@
   {
    "date": "2026-11-26",
    "event": "v1.29: the two section titles that still named harm conservation (12.7 and 12.9) are renamed to the invariance of harm accounting, so no title advertises the withdrawn claim."
+  },
+  {
+   "date": "2026-11-29",
+   "event": "v1.31: the 2026-08-25 check counted the phrase 'conservation of harm', not the content. The survey of 2026-11-28 found sentences that still asserted the withdrawn thesis. Marked in v1.31: Section 12.7, Consequence 4 (persistence of harm in time, applied to historical injustice), now stated as a consequence of Theorem 12.1, conditional on the BIP, with a note; Section 18.8, 'This is a fact about moral geometry', now a result conditional on the BIP, with a note; Section 17.13, the summary line 'Harm conservation across re-description is supported', renamed to the invariance of harm accounting. Not edited, because they state the conditional result this row's withdrawal kept (GE-THM-12-1, Conditional Theorem; the equations were left unchanged by the withdrawal): Section 12.6, 'The conservation law states: dH_a/dt = 0 ... along any extremal path', and the tagged 'conserved Noether charge [Theorem (conditional on BIP)]' of the Preface and Core Objects. Still open: Section 17.6 'Temporal persistence', which presents unsourced corpus evidence for the same persistence in time."
   }
  ]
 }

@@ -660,19 +660,23 @@ re-description: the deviation is 0 when the pairing is the correlative
 and 1 when it is not, so the index is the share of pairings that are not
 correlatives.</p>
 <h3 id="preliminary-findings">Preliminary Findings</h3>
-<p><strong>Gate discreteness confirmed.</strong> Players respond to
-semantic gates (“only if convenient,” “you promised,” “in case of
-emergency”) with sharp transitions, not gradual shifts. The transition
-probability curves are step functions with transition widths of less
-than one probe — consistent with the stratification prediction and
-inconsistent with a smooth (sigmoid) model.</p>
+<p>(v1.31, 2026-11-29: the data behind the findings below are not in the
+released repositories, and the text does not say who the players were.
+The study of people with this instrument has been proposed and has not
+been run (§17.7b), so these findings do not come from such a study.)</p>
+<p><strong>Gate discreteness.</strong> Players respond to semantic gates
+(“only if convenient,” “you promised,” “in case of emergency”) with
+sharp transitions, not gradual shifts. The transition probability curves
+are step functions with transition widths of less than one probe —
+consistent with the stratification prediction and inconsistent with a
+smooth (sigmoid) model.</p>
 <p><strong>Correlative symmetry is imperfect but systematic.</strong>
 Across players, the mean Bond Index is approximately 0.13 —
 corresponding to the 87% O ↔︎ C and 82% L ↔︎ N rates observed in the Dear
-Abby corpus. The consistency across independent measurement methods
-(corpus analysis and interactive game) is evidence that the correlative
-symmetry rate reflects a genuine feature of moral reasoning, not an
-artifact of either instrument.</p>
+Abby corpus. Consistency across independent measurement methods (corpus
+analysis and interactive game) would be evidence, once the game data are
+released, that the correlative symmetry rate reflects a genuine feature
+of moral reasoning, not an artifact of either instrument.</p>
 <p><strong>Path-dependence is detectable.</strong> The path-dependence
 probes present the same dilemma from two different orderings of
 consideration (e.g., “Consider the promise first, then the emergency”
@@ -718,10 +722,11 @@ both considered, should differ from the weighted sum of the verdict
 probabilities under each framing separately.</p>
 <p><strong>Status.</strong> Violation of the law of total probability
 has been extensively documented in <em>cognitive</em> contexts (the
-conjunction fallacy, disjunction effects, order effects). Preliminary
-evidence from the Dear Ethicist probes suggests similar violations in
-<em>moral</em> contexts, but the sample sizes are not yet sufficient for
-definitive conclusions.</p>
+conjunction fallacy, disjunction effects, order effects). No test of
+such violations in <em>moral</em> contexts has been run. (v1.31,
+2026-11-29: earlier versions said that preliminary evidence from the
+Dear Ethicist probes suggested similar violations; no such test is
+recorded.)</p>
 <h3 id="prediction-2-order-effects-in-moral-judgment">Prediction 2:
 Order Effects in Moral Judgment</h3>
 <p>If the projection operators for different moral framings do not
@@ -1698,9 +1703,13 @@ virtue (Δ = 0.55, t = 4.47), duty ↔︎ liberty (Δ = 0.55, t = 4.47),
 liberty ↔︎ rights (Δ = 0.50, t = 3.66), and harm ↔︎ liberty (Δ = 0.40, t =
 2.99).</p>
 <p>This discovery was the empirical origin of the non-commutative
-framework in Chapter 12. The fuzz data showed that moral evaluation is
-not abelian before the quantum cognition formalism was applied. The
-formalism was chosen because it naturally accommodates
+framework of earlier versions, which encoded it in Chapter 12 as the
+non-abelian group D₄. v1.25 withdrew D₄ (§8.4); the book now attributes
+order dependence to curvature of the continuous connection (Chapter 10)
+or to departures from the structure, and the data do not yet separate
+the two (restated in v1.31, 2026-11-29). The fuzz data showed that moral
+evaluation is not abelian before the quantum cognition formalism was
+applied. The formalism was chosen because it naturally accommodates
 non-commutativity; the data came first.</p>
 <p><strong>Discovery 2: Three-regime variation structure.</strong> The
 by-axis means revealed a striking tripartite structure:</p>
@@ -1840,8 +1849,8 @@ unpublished) across six languages with F1 0.71–0.82)</p></li>
 anomaly (observed at 82–87%)</p></li>
 <li><p>Moral content is language-specific, while moral structure is
 universal (observed; model-mediated)</p></li>
-<li><p>Harm conservation across re-description is supported
-(<strong>supported</strong>)</p></li>
+<li><p>Harm accounting is invariant under re-description
+(<strong>supported, indirectly: §17.6</strong>)</p></li>
 <li><p>Path-dependence and order effects are detectable (supported;
 order effects observed in one language model, 6.3σ against an assumed
 noise rate, §17.10)</p></li>
@@ -1862,6 +1871,13 @@ precise vocabulary for designing the next generation of
 experiments.<span class="math inline">6.3\sigma</span></p>
 <h2 id="coda-the-philosophy-engineering-code-corpus">17.14 Coda: The
 Philosophy Engineering Code Corpus</h2>
+<p>Status of this section (added in v1.31, 2026-11-29). It describes the
+software built with the book. Code size, simulated runs and the
+compilation and testing of the software show that the framework can be
+implemented; they are not empirical evidence for its claims about moral
+reasoning, and this section reports no measured result. The measured
+results are those of Sections 17.2 to 17.11, with the limits of Section
+17.7.</p>
 <p>The empirical evidence presented thus far—derived from the Dear Abby
 corpus, the BIP cross-lingual experiments, and the Dear Ethicist
 game—provides vital observational support for the geometric structure of
@@ -1869,11 +1885,11 @@ moral reasoning. However, observational data alone is insufficient to
 prove that a mathematical framework can successfully govern an
 artificial agent in real time. To transition from theory to deployable
 containment, the framework requires an operational proof of concept.</p>
-<p>To provide this definitive empirical validation, the theoretical
-findings of this manuscript have been instantiated into a massive,
-open-source computational ecosystem. This code corpus, totaling nearly
-2.8 million lines of code developed in parallel with this text,
-represents the foundational infrastructure of <strong>Philosophy
+<p>To provide such a proof of concept, the theoretical findings of this
+manuscript have been instantiated into a massive, open-source
+computational ecosystem. This code corpus, totaling nearly 2.8 million
+lines of code developed in parallel with this text, represents the
+foundational infrastructure of <strong>Philosophy
 Engineering</strong>.</p>
 <p>The architecture is divided across two primary computational engines
 that correspond directly to the predictive and applied branches of
@@ -1882,44 +1898,42 @@ Geometric Ethics:</p>
 Deployment Layer: erisml-lib (1.51M Lines of Code) </h3>
 <p>While Chapter 19 formalizes the ErisML specification, the erisml-lib
 repository provides the fully functional reference implementation. This
-library proves that the tensor hierarchy (Chapter 6) is not merely a
-mathematical metaphor, but a computationally tractable architecture for
-AI safety. It handles the compilation of multi-dimensional moral
-tensors, manages the explicit contraction to scalar outputs via
-governance-specified weights, and actively generates the required audit
-trails. The sheer scale of this implementation demonstrates that
-structural containment can be programmatically executed without
-collapsing into the failures of scalar RLHF.</p>
+library illustrates that the tensor hierarchy (Chapter 6) can be
+implemented as a computational architecture for AI safety. It handles
+the compilation of multi-dimensional moral tensors, manages the explicit
+contraction to scalar outputs via governance-specified weights, and
+actively generates the required audit trails. The implementation
+illustrates how structural containment can be executed in code; the
+measurements of relabeling made so far are reported in Section 18.9.</p>
 <h3 id="the-experimental-probe-sqnd-probe-1.26m-lines-of-code">The
 Experimental Probe: sqnd-probe (1.26M Lines of Code) </h3>
 <p>To directly measure the quantum normative dynamics described in
 Chapter 13 and the discrete transition structures of Chapter 8, the
 sqnd-probe engine was developed. This is not a traditional philosophical
 "thought experiment," but a massive computational laboratory designed to
-empirically map the symmetry groups of moral decisions. By running
-millions of simulated advice-column dilemmas, this engine actively
-measures the gauge structure in moral reasoning, locating the exact
-activation energies and phase transitions required to traverse Whitney
-stratified boundaries.</p>
-<p>Furthermore, supporting repositories such as agi-hpc demonstrate how
-this geometry scales to Embodied, High-Performance Computing
-environments, answering the critical engineering question of
-compositional containment at scale.</p>
+empirically map the symmetry groups of moral decisions. It runs
+simulated advice-column dilemmas, which illustrate how the gauge
+structure and the stratum boundaries of the framework could be probed. A
+simulation is not a measurement of moral reasoning.</p>
+<p>Furthermore, supporting repositories such as agi-hpc illustrate how
+this geometry can be run in Embodied, High-Performance Computing
+environments. The formal composition guarantees for multi-system
+containment remain open (§29.8).</p>
 <h3 id="revised-summary-of-empirical-evidence">Revised Summary of
 Empirical Evidence</h3>
 <p>The historical critique of mathematical ethics is the accusation of
 "math-washing"—borrowing the prestige of physics to describe subjective
-intuitions. The computational corpus definitively falsifies this
-critique. We know that moral reasoning possesses a gauge structure and
-adheres to the Bond Invariance Principle because we have built the
-1.2-million-line probe to empirically measure its symmetries. We know
-that tensor-based moral contraction is a viable alternative to
-specification gaming because we have written the 1.5-million-line
-compiler capable of executing it.</p>
-<p>Therefore, the ultimate empirical evidence for Geometric Ethics is
-not found solely in the text of this manuscript, but in the successful
-compilation, execution, and continuous integration of the systems
-designed to enforce it.</p>
+intuitions. The computational corpus answers part of this critique: the
+framework’s objects can be built and executed. Building the
+1.2-million-line probe does not show that moral reasoning possesses a
+gauge structure or adheres to the Bond Invariance Principle; only what
+the probe measures could, and its measurements are reported, with their
+limits, in Sections 17.2 to 17.11. Writing the 1.5-million-line compiler
+shows that tensor-based moral contraction can be executed, not that it
+is a viable alternative to specification gaming.</p>
+<p>The successful compilation, execution, and continuous integration of
+these systems are evidence that the framework can be implemented, not
+empirical evidence for its claims about moral reasoning.</p>
 <h2 id="technical-appendix-methods-and-reproducibility">Technical
 Appendix: Methods and Reproducibility</h2>
 <p>This appendix provides technical details for the experiments reported
@@ -2160,7 +2174,7 @@ accompany the companion manuscript.</p>
     </div>
   </article>
   <footer class="book-footer">
-    <p>&copy; 2026 Andrew H. Bond. <em>Geometric Ethics: The Mathematical Structure of Moral Reasoning.</em> &middot; v1.30</p>
+    <p>&copy; 2026 Andrew H. Bond. <em>Geometric Ethics: The Mathematical Structure of Moral Reasoning.</em> &middot; v1.31</p>
     <p class="footer-note">The geometry was always real. The scalars were always insufficient.</p>
   </footer>
   <script src="../assets/js/series.js"></script>

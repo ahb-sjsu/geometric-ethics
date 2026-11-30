@@ -3,11 +3,11 @@
  "id": "GE-THM-A-1",
  "statement": "Moral Noether (Formal Statement)",
  "class": "exploratory",
- "scope": "Geometric Ethics v1.24, \u00a7\u00a711 TA; author status: Conditional Theorem",
+ "scope": "Geometric Ethics v1.24 to v1.31, \u00a712 TA; author status: Conditional Theorem",
  "retrospective": true,
  "evidence": [
   {
-   "source": "Geometric-Ethics-v1.24.tex \u00a7\u00a711 TA",
+   "source": "Geometric-Ethics-v1.24.tex \u00a712 TA",
    "author_status": "Conditional Theorem",
    "kind": "theorem",
    "mathematical_status": "proved given the stated premises; the assertion about moral reasoning inherits the premises' class"
@@ -29,6 +29,10 @@
   {
    "date": "2026-08-25",
    "event": "REFRAME RECORDED (author, 2026-06-19, git 8601fa2): The formal statement carried the same framing and was reframed with it; 'Noether's Theorem for Ethics' became 'Noether-Style Reasoning for Ethics' (physics references to Noether's actual theorem were preserved). See GE-HARM-CONSERVATION for the withdrawn stronger claim. This row is NOT suspended: it correctly asserts the weaker claim in v1.24. The history entry exists because the reframe left no trace in the published text."
+  },
+  {
+   "date": "2026-11-29",
+   "event": "v1.31: scope and source section corrected from \u00a711 TA to \u00a712 TA, where the statement stands in the v1.24 TeX and in v1.30 and v1.31 (checked against the chapter and the numbered heading above it). The conversion copied the section from Appendix F's section column, which kept an earlier chapter numbering until v1.29 corrected it. Class and status unchanged."
   }
  ]
 }

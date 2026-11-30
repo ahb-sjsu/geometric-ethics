@@ -23,6 +23,10 @@
   {
    "date": "2026-08-25",
    "event": "brownfield conversion phase 2: entered from the untagged domain chapters. Class is exploratory by characterization (PE-BRW-1.0 s5.2), not by the author's assessment -- the source assigns none."
+  },
+  {
+   "date": "2026-11-29",
+   "event": "v1.31: the theorem's text changes from 'The decision to go to war is justified if and only if' to 'A justified decision to go to war requires': its proof argues that each of the six conditions is necessary (if any fails, a peace-path dominates) and not that they are sufficient, as v1.30 found for Theorem 21.4. Class unchanged."
   }
  ]
 }

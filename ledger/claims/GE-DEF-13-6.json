@@ -3,11 +3,11 @@
  "id": "GE-DEF-13-6",
  "statement": "Junction Conditions",
  "class": "definition",
- "scope": "Geometric Ethics v1.24, \u00a7\u00a713.5; author status: Formal Definition",
+ "scope": "Geometric Ethics v1.24 to v1.31, \u00a713.7; author status: Formal Definition",
  "retrospective": true,
  "evidence": [
   {
-   "source": "Geometric-Ethics-v1.24.tex \u00a7\u00a713.5",
+   "source": "Geometric-Ethics-v1.24.tex \u00a713.7",
    "author_status": "Formal Definition",
    "kind": "definition"
   }
@@ -22,6 +22,10 @@
   {
    "date": "2026-08-25",
    "event": "brownfield conversion from Appendix F registry (PE-BRW-1.0 s5.1-5.2); author status carried over"
+  },
+  {
+   "date": "2026-11-29",
+   "event": "v1.31: scope and source section corrected from \u00a713.5 to \u00a713.7, where the statement stands in the v1.24 TeX and in v1.30 and v1.31 (checked against the chapter and the numbered heading above it). The conversion copied the section from Appendix F's section column, which kept an earlier chapter numbering until v1.29 corrected it. Class and status unchanged."
   }
  ]
 }

@@ -21,6 +21,10 @@
   {
    "date": "2026-08-25",
    "event": "brownfield conversion phase 2: entered from the untagged domain chapters. Class is exploratory by characterization (PE-BRW-1.0 s5.2), not by the author's assessment -- the source assigns none."
+  },
+  {
+   "date": "2026-11-29",
+   "event": "v1.31, decision S5 (labels follow proofs): the statement is split. Part 1 (MI(T) is non-decreasing) has a complete proof from Definition 21.6 and stays Theorem 21.3. Parts 2 and 3 (irreversible above MI_crit, which is never defined; structurally distinct from burnout, which the model does not define) have no proof (the text called part 2 'an empirical claim') and become Conjecture 21.1, as Geometric Medicine split its Theorem 13.1 the same day. This row now covers Theorem 21.3; Conjecture 21.1 has no row. Class unchanged."
   }
  ]
 }

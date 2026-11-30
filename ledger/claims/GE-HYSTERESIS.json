@@ -12,11 +12,15 @@
   {
    "date": "2026-08-25",
    "event": "entered as refuted; falsification documented in the corpus (PE-BRW-1.0 s5.4)"
+  },
+  {
+   "date": "2026-11-29",
+   "event": "v1.31: scope corrected from '\u00a716.10/\u00a717.10' to '\u00a717.10'. Section 16.10 is 'The Modesty of the Framework'; the double-blind context experiment is reported after Section 17.10 (under the unnumbered heading that follows it), and the Part V Prelude cites it as \u00a717.10 since v1.29. Class unchanged."
   }
  ],
  "statement": "Obligation transitions exhibit hysteresis: asymmetric O<->L thresholds ('obligation stickiness').",
  "class": "refuted",
- "scope": "Book \u00a716.10/\u00a717.10.",
+ "scope": "Book \u00a717.10.",
  "evidence": [
   {
    "source": "double-blind context experiment, N=630",

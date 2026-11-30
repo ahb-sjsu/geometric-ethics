@@ -3,11 +3,11 @@
  "id": "GE-PROP-19-2",
  "statement": "Compilation Residue",
  "class": "exploratory",
- "scope": "Geometric Ethics v1.24, \u00a7\u00a718 TA; author status: Conditional Theorem",
+ "scope": "Geometric Ethics v1.24 to v1.31, \u00a719 TA; author status: Conditional Theorem",
  "retrospective": true,
  "evidence": [
   {
-   "source": "Geometric-Ethics-v1.24.tex \u00a7\u00a718 TA",
+   "source": "Geometric-Ethics-v1.24.tex \u00a719 TA",
    "author_status": "Conditional Theorem",
    "kind": "theorem",
    "mathematical_status": "proved given the stated premises; the assertion about moral reasoning inherits the premises' class"
@@ -23,6 +23,10 @@
   {
    "date": "2026-08-25",
    "event": "brownfield conversion from Appendix F registry (PE-BRW-1.0 s5.1-5.2); author status carried over"
+  },
+  {
+   "date": "2026-11-29",
+   "event": "v1.31: scope and source section corrected from \u00a718 TA to \u00a719 TA, where the statement stands in the v1.24 TeX and in v1.30 and v1.31 (checked against the chapter and the numbered heading above it). The conversion copied the section from Appendix F's section column, which kept an earlier chapter numbering until v1.29 corrected it. Class and status unchanged."
   }
  ]
 }

@@ -3,13 +3,19 @@
  "id": "GE-PROP-20-2",
  "statement": "Torsion Detection Criterion",
  "class": "exploratory",
- "scope": "Geometric Ethics v1.24, \u00a7\u00a719 TA; author status: Conjecture/Proposal",
+ "scope": "Geometric Ethics v1.24 to v1.31, \u00a729 TA (Proposition 29.2; the ID keeps the number of the registry this row was converted from); author status: Proposition (with proof, no status tag), Appendix F: Conjecture/Proposal",
  "retrospective": true,
  "evidence": [
   {
-   "source": "Geometric-Ethics-v1.24.tex \u00a7\u00a719 TA",
+   "source": "Geometric-Ethics-v1.24.tex \u00a729 TA",
    "author_status": "Conjecture/Proposal",
    "kind": "conjecture"
+  },
+  {
+   "source": "Geometric Ethics v1.31, Chapter 29 Technical Appendix (Proposition 29.2)",
+   "author_status": "Proposition (the text's label; a proof is given; no bracketed status tag)",
+   "kind": "proposition",
+   "note": "Appendix F still lists the statement as Conjecture/Proposal. Which of the two the author means is open (survey 2026-11-28, Ethics core report, row U17)."
   }
  ],
  "depends": {
@@ -24,6 +30,14 @@
   {
    "date": "2026-08-25",
    "event": "brownfield conversion from Appendix F registry (PE-BRW-1.0 s5.1-5.2); author status carried over"
+  },
+  {
+   "date": "2026-11-29",
+   "event": "v1.31: scope and source section corrected from \u00a719 TA to \u00a729 TA, where the statement stands in the v1.24 TeX and in v1.30 and v1.31 (checked against the chapter and the numbered heading above it). The conversion copied the section from Appendix F's section column, which kept an earlier chapter numbering until v1.29 corrected it. Class and status unchanged."
+  },
+  {
+   "date": "2026-11-29",
+   "event": "Decision S5 (labels follow proofs), last bullet: the author status is updated to the text's label. The text states Proposition 29.2 as a proposition with a proof (since v1.24; the registry's 'Prop 20.2' was an earlier number, corrected in Appendix F in v1.29). The status carried over from Appendix F, Conjecture/Proposal, is kept in the first evidence entry and noted in the scope. ID not renamed. Class unchanged (exploratory)."
   }
  ]
 }

@@ -3,13 +3,19 @@
  "id": "GE-AXIOM-A3",
  "statement": "Cyclic Ordering",
  "class": "exploratory",
- "scope": "Geometric Ethics v1.24, \u00a7\u00a712.3; author status: Modeling Axiom",
+ "scope": "Geometric Ethics v1.24 to v1.31, \u00a712.3; author status: Modeling Axiom in v1.24, Withdrawn since v1.25",
  "retrospective": true,
  "evidence": [
   {
    "source": "Geometric-Ethics-v1.24.tex \u00a7\u00a712.3",
    "author_status": "Modeling Axiom",
    "kind": "axiom"
+  },
+  {
+   "source": "Geometric Ethics v1.25 to v1.31, \u00a712.3 ('[Withdrawn in v1.25.]') and Appendix F ('Cyclic Ordering (withdrawn in v1.25)', status Withdrawn, since v1.29)",
+   "author_status": "Withdrawn",
+   "kind": "axiom",
+   "note": "Withdrawn because it reads a walk (alternating the correlative s and the jural flip n) as a single operation (CHANGES-v1.25, section 1)."
   }
  ],
  "depends": {
@@ -17,11 +23,15 @@
   "corroborates": [],
   "cites": []
  },
- "status": "classified",
+ "status": "withdrawn",
  "history": [
   {
    "date": "2026-08-25",
    "event": "brownfield conversion from Appendix F registry (PE-BRW-1.0 s5.1-5.2); author status carried over"
+  },
+  {
+   "date": "2026-11-29",
+   "event": "v1.31: status 'classified' -> 'withdrawn', recording the withdrawal v1.25 made (CHANGES-v1.25 section 1: 'Axiom A3 (the cyclic ordering) is marked withdrawn, with the reason: it reads a walk (alternating s and n) as a single operation'; Appendix F lists it as Withdrawn since v1.29). Class unchanged (exploratory), as for the other rows withdrawn with D4 (GE-THM-12-3, GE-LEMMA-9-1, GE-PROP-8-3). Its two dependents (GE-LEMMA-9-1, GE-PROP-8-3) were already withdrawn and replaced by V4 restatements that do not use it (GE-LEMMA-9-1-V4, GE-PROP-8-3-V4), so no live row is suspended."
   }
  ]
 }

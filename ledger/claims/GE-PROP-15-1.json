@@ -3,11 +3,11 @@
  "id": "GE-PROP-15-1",
  "statement": "Inevitability of Residue",
  "class": "proved",
- "scope": "Geometric Ethics v1.24, \u00a7\u00a715.3; author status: Proved",
+ "scope": "Geometric Ethics v1.24 to v1.31, \u00a715.7; author status: Proved",
  "retrospective": true,
  "evidence": [
   {
-   "source": "Geometric-Ethics-v1.24.tex \u00a7\u00a715.3",
+   "source": "Geometric-Ethics-v1.24.tex \u00a715.7",
    "author_status": "Proved",
    "kind": "theorem",
    "mathematical_status": "follows from standard mathematics alone"
@@ -32,6 +32,10 @@
   {
    "date": "2026-11-08",
    "event": "v1.25: the printed statement ('nonzero unless T is already scalar') is false: a tensor on the image of the section has zero residue. Corrected to the proof supplement's form. Lean: exists_nonzero_residue, residue_zero_for_nonscalar."
+  },
+  {
+   "date": "2026-11-29",
+   "event": "v1.31: scope and source section corrected from \u00a715.3 to \u00a715.7, where the statement stands in the v1.24 TeX and in v1.30 and v1.31 (checked against the chapter and the numbered heading above it). The conversion copied the section from Appendix F's section column, which kept an earlier chapter numbering until v1.29 corrected it. Class and status unchanged."
   }
  ]
 }
