@@ -22,6 +22,16 @@ Markdown round-trip drops. Existing root *.html filenames are reused so URLs
 stay stable across rebuilds; book.css (a static shared asset), source/,
 .build/, and README.md are left untouched.
 
+Extras: any Markdown file in .build/extra/*.md (the machine validation record,
+Appendix G, which is generated from the repository's checks rather than written
+in the manuscript) is rendered with the same pandoc html5 --katex path and the
+same template, and listed on the contents page after the docx sections. Its H1
+gives the title and, by the same stable-name rule, the filename.
+
+Word's OMML thin space comes out of pandoc as ``\\mspace{6mu}``, which KaTeX
+does not implement (the formula shows as red error text); it is rewritten to the
+equivalent ``\\mkern6mu`` before templating.
+
 Usage:
     python .build/build_ethics.py            # rebuild served HTML at repo root
     python .build/build_ethics.py --check    # exit 1 if the build differs (CI)
@@ -42,6 +52,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SOURCE_DIR = REPO / "source"
+EXTRA_DIR = REPO / ".build" / "extra"  # *.md rendered after the docx sections
 TEMPLATE = (REPO / ".build" / "template.html").read_text(encoding="utf-8")
 VERSION = "1.31"
 TAGLINE = "The geometry was always real. The scalars were always insufficient."
@@ -90,7 +101,7 @@ def make_out_filename(existing):
         m = re.match(r"Appendix\s+([A-Z])\b", title, re.I)
         if m:
             return existing_prefix(f"appendix-{m.group(1).lower()}-") or \
-                f"appendix-{m.group(1).lower()}-{slugify(title)}.html"
+                f"appendix-{m.group(1).lower()}-{slugify(title.split(':', 1)[-1])}.html"
         low = title.strip().lower()
         if low == "preface":
             return "preface.html"
@@ -110,6 +121,37 @@ def make_out_filename(existing):
 
 def is_part(t: str) -> bool:
     return bool(re.match(r"Part\s+[IVXLC]+", t, re.I))
+
+
+def fix_math(html: str) -> str:
+    """Rewrite TeX that pandoc emits from OMML but KaTeX cannot parse."""
+    return re.sub(r"\\mspace\{(\d+)mu\}", r"\\mkern\1mu", html)
+
+
+def render_page(title: str, content: str) -> str:
+    return (TEMPLATE.replace("{{title}}", title).replace("{{content}}", content)
+            .replace("{{version}}", VERSION).replace("{{tagline}}", TAGLINE))
+
+
+def render_extras(out: Path, out_filename, seen: dict):
+    """Render .build/extra/*.md (sorted by name) into pages; return [(title, filename)]."""
+    toc = []
+    for md in sorted(EXTRA_DIR.glob("*.md")) if EXTRA_DIR.exists() else []:
+        html = subprocess.run(
+            ["pandoc", str(md), "-f", "markdown", "-t", "html5", "--katex"],
+            capture_output=True, text=True, encoding="utf-8", check=True,
+        ).stdout
+        html = fix_math(html)
+        tm = re.search(r"<h1\b[^>]*>(.*?)</h1>", html, re.S)
+        title = strip_tags(tm.group(1)) if tm else md.stem
+        fn = out_filename(title) or (slugify(title) + ".html")
+        if fn in seen:
+            print(f"ERROR: extra {md.name} ('{title}') collides with section {fn}")
+            sys.exit(1)
+        seen[fn] = title
+        (out / fn).write_text(render_page(title, html), encoding="utf-8")
+        toc.append((title, fn))
+    return toc
 
 
 # --- Figures -----------------------------------------------------------------
@@ -349,6 +391,7 @@ def build(out: Path):
             for f in media.glob("*"):
                 shutil.copy(f, out / "images" / f.name)
     whole = re.sub(r'(src|data)="[^"]*?/media/([^"]+)"', r'\1="images/\2"', whole)
+    whole = fix_math(whole)
 
     existing = [p.name for p in REPO.glob("*.html")]
     out_filename = make_out_filename(existing)
@@ -379,11 +422,10 @@ def build(out: Path):
             (out / fn).write_text(merged, encoding="utf-8")
             continue
         seen[fn] = title
-        html = (TEMPLATE.replace("{{title}}", title).replace("{{content}}", section)
-                .replace("{{version}}", VERSION).replace("{{tagline}}", TAGLINE))
-        (out / fn).write_text(html, encoding="utf-8")
+        (out / fn).write_text(render_page(title, section), encoding="utf-8")
         toc.append((title, fn))
     link_figures(out, figs, fig_titles, fig_page)
+    toc += render_extras(out, out_filename, seen)
 
     items = []
     for title, fn in toc:
@@ -401,10 +443,7 @@ def build(out: Path):
             f'  <p class="book-byline">A volume in the <em>Geometric Series</em> by Andrew H. Bond.</p>\n'
             f'{cover_html}</header>\n'
             f'<h2>Contents</h2>\n<ol class="toc-chapters">\n' + "\n".join(items) + "\n</ol>")
-    (out / "index.html").write_text(
-        TEMPLATE.replace("{{title}}", "Contents").replace("{{content}}", hero)
-                .replace("{{version}}", VERSION).replace("{{tagline}}", TAGLINE),
-        encoding="utf-8")
+    (out / "index.html").write_text(render_page("Contents", hero), encoding="utf-8")
     check_coverage(docx, out)
 
     return len(toc), len(list((out / "images").glob("*")))

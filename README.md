@@ -18,7 +18,8 @@ Served at https://erisml.org/book/ via the erisml-lib `site` submodule.
 > machine-checked results, including the book's broader geometric thesis, is *posited* theory at
 > licensed strength. See [xbse](https://github.com/ahb-sjsu/xbse) (admission filter + gate) and
 > [moral-spectrum-analyzer](https://github.com/ahb-sjsu/moral-spectrum-analyzer). Formal-claim
-> status is tracked per claim in Appendix F and in `ledger/`.
+> status is tracked per claim in Appendix F and in `ledger/`. Appendix G of the web edition
+> (`.build/extra/`) records what the Lean, MATLAB, ledger and web-edition checks found.
 >
 > **What changed in v1.25** is summarized in the Preface ("A note on version 1.25") and listed in
 > [CHANGES-v1.25.md](CHANGES-v1.25.md).
