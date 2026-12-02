@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appendix G: Machine
+Validation Record &mdash; Geometric Ethics</title>
+  <meta name="description" content="Appendix G: Machine
+Validation Record from Geometric Ethics: The Mathematical Structure of Moral Reasoning, by Andrew H. Bond.">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="book.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body data-book-slug="book">
+  <nav id="main-nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-brand">
+        <span class="brand-symbol">M</span>
+        <span class="brand-text">Geometric Ethics</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="series-nav-list"></ul>
+    </div>
+  </nav>
+  <article class="book-chapter">
+    <div class="chapter-container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Geometric Series</a>
+        <span class="breadcrumb-sep">&rsaquo;</span>
+        <a href="index.html">Geometric Ethics</a>
+        <span class="breadcrumb-sep">&rsaquo;</span>
+        <span class="breadcrumb-current">Appendix G: Machine
+Validation Record</span>
+      </nav>
+      <div class="chapter-content">
+<h1 id="appendix-g-machine-validation-record">Appendix G: Machine
+Validation Record</h1>
+<p>This appendix records what machines have checked in this book, which
+text each check read, and what it found. It is not part of the
+manuscript. It is compiled from the records kept in the book’s
+repository (<code>formal/</code>, <code>ledger/</code> and
+<code>.build/verify/</code>), and it states what has not been checked as
+plainly as what has. Appendix F gives the epistemic status the author
+assigns to each formal claim; this appendix gives the mechanical
+evidence that bears on some of them.</p>
+<p>Status as of the v1.31 web edition, 2 December 2026.</p>
+<h2 id="g.1-the-checks-at-a-glance">G.1 The checks at a glance</h2>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Check</th>
+<th>Tool</th>
+<th>Text checked</th>
+<th>Run</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Formal proof</td>
+<td>Lean 4.32.2 with Mathlib (rev 905b958)</td>
+<td>the claims marked Proved, and the V₄ claims of §8.4 and §8.10b</td>
+<td>8 November 2026, v1.25</td>
+<td>18 items: 14 proved, 1 definition formalized, 3 not formalized; 0
+<code>sorry</code>; 88 declarations audited, all on Lean’s standard
+axioms</td>
+</tr>
+<tr>
+<td>Symbolic algebra</td>
+<td>MATLAB R2026a, Symbolic Math Toolbox</td>
+<td>closed-form algebra, derivations and worked-example arithmetic of
+v1.24</td>
+<td>8 November 2026</td>
+<td>525 checks: 455 PASS, 70 FAIL (and 33 notes); 68 of the FAILs were
+errors in the book, corrected in v1.25</td>
+</tr>
+<tr>
+<td>Claim ledger</td>
+<td><code>pe_lint</code> (PE-CLS-1.0)</td>
+<td>the 247 claims of <code>ledger/claims/</code></td>
+<td>1 December 2026</td>
+<td>conforming at level L2; at L3, 0 new errors and the 4 acknowledged
+ones of G.4</td>
+</tr>
+<tr>
+<td>Formulas of this edition</td>
+<td>KaTeX 0.16.11</td>
+<td>every formula on every page</td>
+<td>each build</td>
+<td>2,055 formulas parsed, 0 failures</td>
+</tr>
+<tr>
+<td>Links and cross-references</td>
+<td><code>site_check.py</code></td>
+<td>every page, link, image and in-text reference</td>
+<td>each build</td>
+<td>51 pages, 166 internal links, 921 cross-references; 0 defects</td>
+</tr>
+<tr>
+<td>Reference implementation</td>
+<td>pytest; Lean</td>
+<td>the V₄ structure and the semantic gates in erisml-lib
+(<code>erisml.ethics.hohfeld</code>)</td>
+<td>tests on each push to erisml-lib; Lean separately</td>
+<td>tests pass in CI; <code>formal/HohfeldV4.lean</code> is
+machine-checked, outside CI</td>
+</tr>
+</tbody>
+</table>
+<h2 id="g.2-formal-proof-in-lean">G.2 Formal proof in Lean</h2>
+<p>The Lean project in <code>formal/lean/</code> states each claim in
+Lean 4 and proves it from Mathlib. A proof that Lean accepts with no
+<code>sorry</code> (an unproved placeholder) and no axiom beyond the
+three standard ones (<code>propext</code>,
+<code>Classical.choice</code>, <code>Quot.sound</code>) is a
+machine-checked proof of the statement as formalized. The build of 8
+November 2026 completed 8,660 jobs with no errors. The axiom audit
+printed all 88 declarations, and every one rests on a subset of those
+three axioms.</p>
+<p>The statements are about the tensor algebra at a single point, which
+is all the book’s proofs use: the tangent space is <span
+class="math inline">\mathbb{R}^n</span> and a change of coordinates is
+an invertible matrix.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Book item</th>
+<th>Lean</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prop. 6.1, Invariance of Satisfaction</td>
+<td><code>Tensor.satisfaction_invariant</code></td>
+<td>proved</td>
+</tr>
+<tr>
+<td>Prop. 6.2, Decomposition of Disagreement</td>
+<td><code>Tensor.disagreement_decomposition</code> and four lemmas</td>
+<td>proved</td>
+</tr>
+<tr>
+<td>Prop. 6.3, Metric Dependence of the Gradient</td>
+<td><code>Tensor.gradient_unique</code>,
+<code>gradients_differ_iff</code></td>
+<td>proved for a symmetric invertible metric; the sufficient condition
+in the v1.24 proof was false, and a counterexample is
+machine-checked</td>
+</tr>
+<tr>
+<td>Prop. 10.3, Geodesic Deviation Equation</td>
+<td>none</td>
+<td>not formalized: Mathlib has no Riemann curvature tensor or Jacobi
+fields</td>
+</tr>
+<tr>
+<td>Prop. 11.2, Consistency from Metric Compatibility</td>
+<td><code>Search.geodesic_heuristic_consistent</code></td>
+<td>proved, over any metric space</td>
+</tr>
+<tr>
+<td>Prop. 11.3, Satisfaction as Directional Derivative</td>
+<td><code>Tensor.satisfaction_directional_derivative</code></td>
+<td>proved; the satisfaction scalar is the negative of the directional
+derivative, and the step needs a symmetric metric</td>
+</tr>
+<tr>
+<td>Prop. 11.4, A* Optimality on Stratified Spaces</td>
+<td><code>Search.consistent_implies_admissible</code> (one supporting
+lemma)</td>
+<td>not formalized: A* and its optimality proof are not in Mathlib</td>
+</tr>
+<tr>
+<td>Prop. 15.1, Inevitability of Residue</td>
+<td><code>Tensor.residue_mem_ker</code> and three lemmas</td>
+<td>proved in the corrected form; the v1.24 statement was false, with a
+counterexample checked</td>
+</tr>
+<tr>
+<td>Prop. 15.3, Non-Commutativity of Contraction</td>
+<td><code>Tensor.C₁_le_C₂</code> and three lemmas</td>
+<td>proved for positive weights; the v1.24 “if and only if” was false
+without a sign condition</td>
+</tr>
+<tr>
+<td>Lemma A.2, Aut(C₄) ≅ D₄</td>
+<td><code>Hohfeld.autC4MulEquivD4</code> and four lemmas</td>
+<td>proved</td>
+</tr>
+<tr>
+<td>Lemma A.3, compact connected 1-D Lie group ≅ U(1)</td>
+<td>none</td>
+<td>not formalized: Mathlib has no classification of Lie groups</td>
+</tr>
+<tr>
+<td>Prop. 8.3, V₄ structure of Hohfeldian transitions</td>
+<td><code>Hohfeld.V4MulEquivKlein</code> and nine lemmas</td>
+<td>proved</td>
+</tr>
+<tr>
+<td>Thm. 12.2, restated for V₄</td>
+<td><code>Hohfeld.gauge_group_V4</code></td>
+<td>proved</td>
+</tr>
+<tr>
+<td>Prop. A.2, restated for V₄</td>
+<td><code>Hohfeld.total_invariant</code> and two lemmas</td>
+<td>proved</td>
+</tr>
+<tr>
+<td>Lemma 9.1, restated for V₄</td>
+<td><code>Hohfeld.invariant_component_constant</code>,
+<code>degrees_of_freedom_eliminated</code></td>
+<td>proved</td>
+</tr>
+<tr>
+<td>Def. 8.14, Executable stratification</td>
+<td><code>Strata.ExecStrat</code> with two consistency lemmas</td>
+<td>definition formalized</td>
+</tr>
+<tr>
+<td>Thm. 8.6, Containment</td>
+<td><code>Strata.containment</code></td>
+<td>proved, for gates of any kind</td>
+</tr>
+<tr>
+<td>Thm. 8.7, Absorption</td>
+<td><code>Strata.absorption</code></td>
+<td>proved, for gates of any kind</td>
+</tr>
+</tbody>
+</table>
+<p>Formalizing the statements found four places where the v1.24 text was
+wrong: the sufficient condition in the proof of Proposition 6.3, the
+statement of Proposition 15.1, the “if and only if” of Proposition 15.3,
+and the sign in Proposition 11.3. Each was corrected in v1.25, and the
+corrected form is the one proved. The full table, the findings and the
+rebuild procedure are in <code>formal/README.md</code>. The build record
+is <code>formal/lean/RESULTS-2026-11-08.txt</code>.</p>
+<h2 id="g.3-symbolic-algebra-in-matlab">G.3 Symbolic algebra in
+MATLAB</h2>
+<p>The checks in <code>formal/matlab/</code> recompute the book’s
+closed-form algebra, derivations and worked-example arithmetic with the
+MATLAB Symbolic Math Toolbox. Worked-example inputs are exact rationals,
+and a rounded value in the book passes if it lies within half a unit of
+its last printed digit. Identities are checked on generic symbolic
+tensors, metrics or functions. A FAIL is a finding about the book; no
+check was changed to make it pass.</p>
+<p>The run of 8 November 2026 read the v1.24 text: 525 checks, 455 PASS
+and 70 FAIL, with 33 notes that are observations rather than checks.
+Every FAIL was then read in context. Sixty-eight were errors in the book
+and were corrected in v1.25. Two were errors in the check itself.
+Appendix D.1 and D.5 were rebuilt from their stated rules rather than
+patched. The correction made for each FAIL is recorded, one entry per
+FAIL, in <code>formal/matlab/dispositions/</code>.</p>
+<p>The MATLAB checks have not been rerun on v1.25 or any later edition.
+Editions v1.26 to v1.31 changed no statement marked Proved, as each
+edition’s change list records.</p>
+<h2 id="g.4-the-claim-ledger">G.4 The claim ledger</h2>
+<p>Each formal claim in the book has a record in
+<code>ledger/claims/</code>, kept to the claim-ledger specification
+PE-CLS-1.0. A record gives the claim’s class, its evidence, the claims
+it depends on, and its history. The 247 records are classed as follows:
+201 exploratory, 24 definitions, 17 proved, 4 refuted and 1 withdrawn.
+The class records the kind of support a claim has, not how strongly it
+is believed: <em>proved</em> requires a complete written proof and an
+independent line-by-line verification.</p>
+<p>The linter <code>pe_lint</code> checks that the ledger is coherent:
+every dependency resolves, the dependency graph has no cycles, and no
+claim is classed above the weakest claim it relies on. On 1 December
+2026 the ledger conformed at level L2. At level L3 it reported no new
+error and the four acknowledged in
+<code>ledger/CONFORMANCE-BASELINE.json</code>. Those four are claims
+marked Proved that rely on exploratory claims: Proposition 6.2 (on
+Definition 6.4), Proposition 11.3 (on Definition 6.1 and Proposition
+11.1) and Proposition 11.4 (on Definition 11.2). For each, the author
+must decide whether the proof uses the exploratory construct or only
+mentions it.</p>
+<h2 id="g.5-this-web-edition">G.5 This web edition</h2>
+<p>The pages are built from the manuscript by
+<code>.build/build_ethics.py</code>. Two checks run on the built
+pages.</p>
+<p><strong>Formulas.</strong> Each formula is rendered in the reader’s
+browser by KaTeX, which shows a formula it cannot parse as red error
+text and raises no error at build time.
+<code>.build/verify/katex_all.py</code> parses every formula with the
+same version of KaTeX the site uses. For this edition it parsed 2,055
+formulas with no failure. Until this rebuild, three formulas in Chapters
+4 and 5 failed: pandoc writes the thin space of Word’s equation editor
+as <code>\mkern6mu</code>, which KaTeX does not implement, and the
+build now rewrites it as the equivalent <code>\mkern6mu</code>.</p>
+<p><strong>Links and references.</strong>
+<code>.build/verify/site_check.py</code> checks that every internal link
+and image resolves, that every page is listed on the contents page, and
+that every in-text reference to a chapter, part, appendix, section,
+figure or table points at something that exists. For this edition it
+found 51 pages, 166 internal links and 13 images, all resolving, every
+page listed, and 921 cross-references, none dangling.</p>
+<h2 id="g.6-what-has-not-been-machine-checked">G.6 What has not been
+machine-checked</h2>
+<ul>
+<li>Three of the claims marked Proved have no Lean proof: Propositions
+10.3 and 11.4 and Lemma A.3 (G.2). Their status rests on the written
+proofs.</li>
+<li>The 201 exploratory claims are not machine-checked, and most of them
+are not the kind of claim a machine could check: they are modeling
+claims and empirical conjectures.</li>
+<li>The empirical results of Chapter 17 are evidence of a different
+kind. They are reported with their sources and limitations in that
+chapter, and nothing here re-runs them.</li>
+<li>The MATLAB checks read v1.24 and have not been rerun since
+(G.3).</li>
+<li>A content update for §8.8 is drafted in
+<code>source/updates/sec8_8_crossing_maps.tex</code> for the conversion
+to LaTeX. Its two new propositions (8.8, transport into an absorbing
+stratum, and 8.9, holonomy across strata) have written proofs, but no
+independent verification yet, and they are classed exploratory. They are
+not in this edition’s text.</li>
+</ul>
+<h2 id="g.7-how-to-rerun-the-checks">G.7 How to rerun the checks</h2>
+<p>From the repository root of
+<code>ahb-sjsu/geometric-ethics</code>:</p>
+<ul>
+<li>Lean: copy <code>formal/lean/</code> to a machine with Mathlib
+v4.32.2 and run <code>lake exe cache get &amp;&amp; lake build</code>,
+then <code>lake env lean Axioms.lean</code> for the axiom audit
+(<code>formal/README.md</code> has the details).</li>
+<li>MATLAB: run every <code>formal/matlab/*.m</code> headless,
+<code>matlab -batch "run_all"</code>.</li>
+<li>Ledger:
+<code>python philosophy-engineering/tools/pe_lint.py --ledger . --level L2</code>,
+and
+<code>--level L3 --baseline ledger/CONFORMANCE-BASELINE.json</code>.</li>
+<li>Web edition: <code>python .build/build_ethics.py</code>, then
+<code>python .build/verify/katex_all.py</code> (with
+<code>katex@0.16.11</code> installed for node) and
+<code>python .build/verify/site_check.py</code>.</li>
+</ul>
+
+      </div>
+      <div class="chapter-nav-bottom"><a href="index.html" class="nav-toc">&larr; Contents</a></div>
+    </div>
+  </article>
+  <footer class="book-footer">
+    <p>&copy; 2026 Andrew H. Bond. <em>Geometric Ethics: The Mathematical Structure of Moral Reasoning.</em> &middot; v1.31</p>
+    <p class="footer-note">The geometry was always real. The scalars were always insufficient.</p>
+  </footer>
+  <script src="../assets/js/series.js"></script>
+  <script>
+    window.addEventListener('scroll', function () { document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 20); });
+    document.querySelector('.nav-toggle')?.addEventListener('click', function () { document.querySelector('.nav-links').classList.toggle('open'); });
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      if (typeof katex === 'undefined') return;
+      var m = document.getElementsByClassName("math");
+      for (var i=0;i<m.length;i++){ var t=m[i].firstChild; if(m[i].tagName==="SPAN"&&t){ katex.render(t.data, m[i], {displayMode:m[i].classList.contains('display'), throwOnError:false}); } }
+    });
+  </script>
+</body>
+</html>
