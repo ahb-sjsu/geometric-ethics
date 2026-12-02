@@ -1,0 +1,35 @@
+{
+ "spec": "PE-CLS-1.0",
+ "id": "GE-PROP-8-9",
+ "statement": "Holonomy across strata: the loop holonomies at a point form a monoid; within one stratum they form the holonomy group; across boundaries a reversed loop need not invert, so invertible transport maps make the holonomies generate a group that loops need not realize; and a loop through an absorbing stratum of positive codimension has a non-invertible holonomy that lies in no group.",
+ "class": "exploratory",
+ "scope": "Geometric Ethics, section 8.8 as revised in source/updates/sec8_8_crossing_maps.tex (Proposition 8.9); piecewise transport per Convention 8.1",
+ "retrospective": false,
+ "evidence": [
+  {
+   "source": "geometric-ethics source/updates/sec8_8_crossing_maps.tex, Proposition 8.9",
+   "author_status": "Proposition with written proof",
+   "kind": "proof",
+   "mathematical_status": "written proof; no independent line-by-line verification yet; not machine-checked"
+  }
+ ],
+ "depends": {
+  "uses": [
+   "GE-PROP-8-8",
+   "GE-DEF-8-11",
+   "GE-CONV-8-1",
+   "GE-THM-8-7"
+  ],
+  "corroborates": [],
+  "cites": [
+   "GE-DEF-10-1"
+  ]
+ },
+ "status": "classified",
+ "history": [
+  {
+   "date": "2026-12-01",
+   "event": "added with the section 8.8 content update (source/updates/sec8_8_crossing_maps.tex). Class exploratory: a written proof exists, but PE-CLS-1.0 section 4 requires an independent line-by-line verification for proved. Scopes the posited gauge group V4 x U(1)_H to loops that avoid absorbing strata"
+  }
+ ]
+}

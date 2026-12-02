@@ -1,0 +1,31 @@
+{
+ "spec": "PE-CLS-1.0",
+ "id": "GE-PROP-8-8",
+ "statement": "Transport into an absorbing stratum: if the retraction r of Definition 8.6 is C1, then for every compatible evaluation S and obligation v, dS_p(v) = dS_r(p)(dr_p v); dr_p is the only such linear map when the compatible differentials span the cotangent space of the stratum; and dr_p is not injective when the stratum has positive codimension.",
+ "class": "exploratory",
+ "scope": "Geometric Ethics, section 8.8 as revised in source/updates/sec8_8_crossing_maps.tex (Proposition 8.8); absorbing strata with a C1 retraction",
+ "retrospective": false,
+ "evidence": [
+  {
+   "source": "geometric-ethics source/updates/sec8_8_crossing_maps.tex, Proposition 8.8",
+   "author_status": "Proposition with written proof",
+   "kind": "proof",
+   "mathematical_status": "written proof (chain rule; dimension count); no independent line-by-line verification yet; not machine-checked"
+  }
+ ],
+ "depends": {
+  "uses": [
+   "GE-DEF-8-6",
+   "GE-DEF-8-11"
+  ],
+  "corroborates": [],
+  "cites": []
+ },
+ "status": "classified",
+ "history": [
+  {
+   "date": "2026-12-01",
+   "event": "added with the section 8.8 content update (source/updates/sec8_8_crossing_maps.tex). Class exploratory: a written proof exists, but PE-CLS-1.0 section 4 requires an independent line-by-line verification for proved"
+  }
+ ]
+}

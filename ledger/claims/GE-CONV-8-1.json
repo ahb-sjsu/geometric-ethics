@@ -22,6 +22,10 @@
   {
    "date": "2026-08-25",
    "event": "brownfield conversion from Appendix F registry (PE-BRW-1.0 s5.1-5.2); author status carried over"
+  },
+  {
+   "date": "2026-12-01",
+   "event": "revision drafted in source/updates/sec8_8_crossing_maps.tex: piecewise geodesics continue through the junction map, parallel transport through the transport map T (Definition 8.11 as revised). Class unchanged"
   }
  ]
 }

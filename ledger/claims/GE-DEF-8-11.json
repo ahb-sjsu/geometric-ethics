@@ -24,6 +24,10 @@
   {
    "date": "2026-08-25",
    "event": "brownfield conversion from Appendix F registry (PE-BRW-1.0 s5.1-5.2); author status carried over"
+  },
+  {
+   "date": "2026-12-01",
+   "event": "revision drafted in source/updates/sec8_8_crossing_maps.tex for the LaTeX conversion: the crossing data separate a junction map on velocities (fixed by Definition 13.6) from the transport map T on obligations, which is marked a modeling choice that the Whitney conditions do not supply. Class unchanged"
   }
  ]
 }

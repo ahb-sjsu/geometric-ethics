@@ -1,0 +1,199 @@
+% DRAFT 2026-12-01, for the LaTeX conversion. Revises section 8.8 ("Paths Crossing Boundaries":
+% Definition 8.11, Convention 8.1, "The Holonomy of Moral Circuits") and adds Propositions 8.8 and
+% 8.9; the amendments at the end change section 8.4 and Chapter 10. Written against the published
+% v1.31 (site 7f4e616, built from main 093d44b).
+%
+% Ledger: GE-DEF-8-11 (revised: a junction map and a transport map), GE-CONV-8-1 (revised),
+% GE-PROP-8-8 and GE-PROP-8-9 (new, exploratory). Both have written proofs here, but neither has
+% had the independent line-by-line verification that PE-CLS-1.0 section 4 requires for "proved",
+% and neither is machine-checked.
+% Code: erisml-lib d15739be (hohfeld: gates fire only from their source positions;
+% gated_path_holonomy).
+%
+% What it fixes (review of 2026-12-01):
+%  1. T_{alpha beta} is boundary data, a modeling choice. Whitney's conditions do not supply it, and
+%     the text now says so.
+%  2. Convention 8.1 used one map for velocities and for obligations. Definition 13.6 constrains the
+%     first (tangential momentum matches); the confidentiality example needs the second to be free.
+%     They are now two maps.
+%  3. The Chapter 10 remark after Definition 10.1 credits Definition 13.6 with "continuity of
+%     parallel transport and matching of holonomy". It contains neither; the remark now points here.
+%  4. "The set of all holonomy transformations at a point forms a group" fails across boundaries.
+%     Proposition 8.9 states what holds.
+%  5. Gated paths can be order-dependent although V4 is abelian (section 8.4 amendment).
+
+\subsection*{Paths Crossing Boundaries}
+
+A path $\gamma : [0,1] \to M$ may cross stratum boundaries. Two different things cross with it, and
+they obey different rules. The first is the path's own velocity, which the dynamics of Chapters 12
+and 13 continue across the boundary. The second is any obligation carried along the path by
+parallel transport, which must be translated from one regime's terms into the other's.
+
+\begin{definition}[Boundary crossing data]\label{GE-DEF-8-11}
+At a stratum boundary $B$ between strata $S_\alpha$ and $S_\beta$, the boundary crossing data are:
+\begin{enumerate}
+  \item a \emph{junction map} $J_{\alpha\beta}$, taking the velocity with which a path reaches $B$
+        in $S_\alpha$ to the velocity with which it leaves in $S_\beta$;
+  \item a \emph{transport map} $T_{\alpha\beta} : E_\alpha|_B \to E_\beta|_B$, taking an obligation
+        transported to $B$ in $S_\alpha$ to the obligation it becomes in $S_\beta$ (here $E$ is the
+        bundle the obligations live in; in this book obligations are vectors, so $E = TM$, but
+        $T_{\alpha\beta}$ is a different map from $J_{\alpha\beta}$);
+  \item a \emph{jump function} $\Delta S : B \to \mathbb{R} \cup \{-\infty\}$, the discontinuity of
+        the satisfaction function;
+  \item a \emph{gate condition} $G : B \to \{0,1\}$, whether the transition fires.
+\end{enumerate}
+\end{definition}
+
+\noindent\emph{The junction map is determined.} It must satisfy the junction conditions of
+Definition~13.6. The projection of the moral momentum $p_\mu = g_{\mu\nu}\dot\gamma^\nu$ onto the
+tangent space of $B$ is the same on both sides, even though the metric may jump. The normal component
+is fixed by the energy balance with the boundary cost $\Phi_{\alpha\beta}$. Where the energy balance
+admits no crossing velocity, the path does not cross $B$.
+
+\noindent\emph{The transport map is chosen.} [Modeling choice.] Whitney's conditions do not supply
+it. Conditions (A) and (B) give tubular neighbourhoods and the inclusion $T_xB \subset \tau$ of the
+boundary's tangent directions in the limiting tangent space. That is, they say where the
+\emph{directions} go. They say nothing about how an obligation in one regime corresponds to an
+obligation in another. The confidentiality example below is a choice of $T_{\alpha\beta}$. It is a
+legitimate one, and it is a modeling decision to be defended, not a consequence of the stratification.
+
+\noindent\emph{Why two maps.} Earlier editions used one map for both jobs. A velocity map that
+satisfies Definition~13.6 is the identity on the tangential part of the momentum. It cannot reverse
+an obligation along a direction tangent to the boundary, which is exactly what the confidentiality
+example needs. Separating the maps lets the dynamics obey Definition~13.6 while the transport carries
+the moral reinterpretation.
+
+\noindent\emph{Example.} An obligation to keep a secret (the confidentiality stratum) becomes, on
+learning that the secret involves harm to a third party, an obligation to disclose (the
+duty-to-warn stratum). The transport map reverses the obligation vector along the disclosure
+dimension. The junction map does not: the situation's own movement across the boundary is continuous
+in its tangential momentum.
+
+\begin{convention}[Differential-geometric operations at stratum boundaries]\label{GE-CONV-8-1}
+Geodesics, parallel transport, curvature and covariant derivatives are defined within the interior
+of each stratum, where the metric and connection are smooth. At a boundary:
+\begin{itemize}
+  \item \emph{Piecewise geodesics.} A path follows the geodesic equation in $S_\alpha$ up to $B$, and
+        then in $S_\beta$ with initial velocity given by the junction map $J_{\alpha\beta}$.
+  \item \emph{Parallel transport across boundaries.} An obligation transported to $B$ in
+        $S_\alpha$'s connection is mapped by $T_{\alpha\beta}$ at the crossing point, and then
+        transported onward in $S_\beta$'s connection.
+  \item \emph{Curvature and variational quantities} are $C^2$ within each stratum. At absorbing
+        boundaries $V \to \infty$, so extremal paths cannot cross. At other boundaries the junction
+        conditions of Definition~13.6 determine the continuation.
+\end{itemize}
+\end{convention}
+
+\subsubsection*{Transport into an absorbing stratum}
+
+For one kind of boundary the transport map is not a free choice: entering an absorbing stratum.
+
+\begin{proposition}[Transport into an absorbing stratum]\label{GE-PROP-8-8}
+Let $S_0$ be an absorbing stratum with tubular neighbourhood $N$ and retraction $r : N \to S_0$
+(Definition~8.6), and suppose $r$ is $C^1$. Thom--Mather control data for a Whitney stratification
+provide such a retraction. For $p \in N$, let $dr_p : T_pM \to T_{r(p)}S_0$ be its differential.
+\begin{enumerate}
+  \item For every evaluation $S$ compatible with the stratification and every obligation $v \in T_pM$,
+        $dS_p(v) = dS_{r(p)}\big(dr_p(v)\big)$. Transport by $dr_p$ preserves the first-order
+        response of every compatible evaluation.
+  \item If the differentials $dS_{r(p)}$ of the compatible evaluations span $T^*_{r(p)}S_0$,
+        $dr_p$ is the only linear map with property~1.
+  \item If $\operatorname{codim} S_0 > 0$, $dr_p$ is not injective. Obligations that differ only in
+        their transverse components arrive in $S_0$ equal.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) On $N$, $S = S \circ r$ (Definition~8.6), so the chain rule gives $dS_p = dS_{r(p)} \circ dr_p$.
+(2) If $L$ also has property~1, then $dS_{r(p)}(L v - dr_p v) = 0$ for every compatible $S$. Since
+these differentials span the cotangent space, $L v = dr_p v$. (3) $dr_p$ is a linear map from $T_pM$ into
+$T_{r(p)}S_0$, whose dimension is smaller by $\operatorname{codim} S_0 > 0$, so it has a nonzero
+kernel.
+\end{proof}
+
+\noindent\emph{Status:} written proof. It has not yet been independently verified or
+machine-checked (ledger GE-PROP-8-8: exploratory).
+
+\noindent This is the precise content of ``the transverse coordinates cease to matter''
+(Definition~8.6): what is lost on entering a nullifier stratum is the kernel of $dr$.
+
+\subsubsection*{The holonomy of moral circuits}
+
+If a path crosses boundaries and returns to its starting stratum, the obligation it carries may
+have changed. In a stratified space this holonomy has two sources: smooth curvature within a stratum
+(Chapter~10), and transport maps that do not compose to the identity around a loop
+($T_{\beta\alpha} \circ T_{\alpha\beta} \neq \mathrm{id}$). The second source changes what kind of
+object the holonomy is.
+
+\begin{proposition}[Holonomy across strata]\label{GE-PROP-8-9}
+For a loop $\gamma$ at $p$, let $H_\gamma : E_p \to E_p$ be the composite of parallel transport within
+strata and the transport maps at its crossings.
+\begin{enumerate}
+  \item The loop holonomies $\{H_\gamma\}$ form a monoid under composition (concatenation of loops),
+        with the constant loop as identity.
+  \item Inside a single stratum, the reversed loop inverts the holonomy, and the loop holonomies form
+        the holonomy group of Chapter~10.
+  \item Across boundaries, reversing a loop does not in general invert it: the loop
+        $\alpha \to \beta \to \alpha$ traversed again contributes
+        $(T_{\beta\alpha} T_{\alpha\beta})^2$, not the identity. If every transport map is
+        invertible, the loop holonomies generate a group, the holonomy group across strata, which
+        may contain elements that no loop realizes.
+  \item A loop that enters an absorbing stratum of positive codimension has a non-invertible holonomy
+        (Proposition~8.8). It belongs to no group. In an executable stratification such a loop can
+        return only through a human-oversight event (Theorem~8.7).
+\end{enumerate}
+In particular, the posited gauge group $G_{\text{ethics}} = V_4 \times U(1)_H$ (\S12.3) can contain
+the holonomies of loops that avoid absorbing strata, never those of loops that pass through one.
+\end{proposition}
+
+\begin{proof}
+(1) $H_{\gamma_2 \cdot \gamma_1} = H_{\gamma_2} H_{\gamma_1}$ by construction, and the constant loop
+gives the identity. (2) Is the classical statement for a smooth connection: transport along the
+reversed path is the inverse map. (3) The loop $\alpha \to \beta \to \alpha$ is its own reversal up to
+reparametrization, so its holonomy composed with that of its reversal is the square of
+$T_{\beta\alpha} T_{\alpha\beta}$ (with the in-stratum transports), which need not be the identity.
+Invertible maps generate a subgroup of $GL(E_p)$. (4) Is Proposition~8.8(3) composed with invertible
+maps.
+\end{proof}
+
+\noindent\emph{Status:} written proof. It has not yet been independently verified or
+machine-checked (ledger GE-PROP-8-9: exploratory).
+
+\noindent This is the geometric content of the intuition that moral experience leaves marks, stated
+with the right algebra. Marks that can in principle be undone live in a group. Marks made by passing
+through a nullifier do not, and only oversight leads out.
+
+% ---------------------------------------------------------------------------------------------
+% AMENDMENTS ELSEWHERE (apply at the conversion)
+%
+% (a) Chapter 10, Remark after Definition 10.1. Replace "The junction conditions governing
+%     cross-boundary behavior -- including continuity of parallel transport and matching of
+%     holonomy -- are stated formally in Definition 13.6." with:
+%     "The crossing data are in Definition 8.11: the junction map carries velocities and satisfies
+%     the junction conditions of Definition 13.6; the transport map carries obligations and is a
+%     modeling choice. Holonomy across boundaries is Proposition 8.9."
+%
+% (b) Chapter 10, "The Holonomy Group". After "forms a group -- the holonomy group Hol(nabla, p)"
+%     add: "This holds within a stratum. Across stratum boundaries the loop holonomies form a
+%     monoid; they generate a group when every transport map is invertible, and a loop through an
+%     absorbing stratum has a non-invertible holonomy (Proposition 8.9)."
+%
+% (c) Section 8.4 (sec8_4_hohfeld_v4.tex), "Order independence, and what an order effect means".
+%     Replace the last sentence ("In this framework they are either curvature of the continuous
+%     connection (Chapter 10) or departures from the structure; the data do not yet separate the
+%     two.") with:
+%     "A path of gates is not a path of operations, however. A gate fires only from its source
+%     stratum, so whether it fires depends on where the path has got to, and a gated path can depend
+%     on its order: from L, 'only if convenient' then 'you promised' ends at O (the release does not
+%     fire from L), while 'you promised' then 'only if convenient' ends at L. Order effects in
+%     moral judgment therefore have three possible sources in this framework: the gating itself,
+%     curvature of the continuous connection (Chapter 10), and departures from the structure. The
+%     data do not yet separate them."
+%
+% (d) Section 8.4, "Computational instantiation". After "checks the result against V4
+%     composition" add: "; gated paths are followed by gated_path_holonomy, which composes only the
+%     gates that fired (erisml-lib, December 2026)".
+%
+% (e) Section 8.11 Summary table, row "Holonomy": "T_{beta alpha} o T_{alpha beta} != id" becomes
+%     "a monoid of loop holonomies (Prop. 8.9); T_{beta alpha} o T_{alpha beta} != id".
+% ---------------------------------------------------------------------------------------------
